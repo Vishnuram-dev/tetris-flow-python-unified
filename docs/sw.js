@@ -1,5 +1,5 @@
 // Generated deployment infrastructure. All game code is Python.
-const CACHE='tetris-unified-2da45907d7f0';
+const CACHE='tetris-unified-dc9b51c5a324';
 const SHELL=['./','./index.html','./app.apk','./favicon.png','./icon.png','./manifest.webmanifest','https://pygame-web.github.io/cdn/0.9.3/pythons.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('tetris-unified-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

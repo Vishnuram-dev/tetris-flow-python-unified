@@ -4,9 +4,9 @@ One Python application supplies the game rules, controller, renderer, menus, the
 
 ## Play / download
 
-- Web: https://vishnuram-rr.github.io/tetris-flow-python-unified/
-- Android APK: https://github.com/Vishnuram-rr/tetris-flow-python-unified/releases/download/v1.0.0/Tetris-Flow-Unified-1.0.0.apk
-- Windows ZIP: https://github.com/Vishnuram-rr/tetris-flow-python-unified/releases/download/v1.0.0/Tetris-Flow-Unified-Windows-1.0.0.zip
+- Web: https://vishnuram-rr.github.io/tetris-flow-python-unified/v1.0.1/
+- Android APK: https://github.com/Vishnuram-rr/tetris-flow-python-unified/releases/download/v1.0.1/Tetris-Flow-Unified-1.0.1.apk
+- Windows ZIP: https://github.com/Vishnuram-rr/tetris-flow-python-unified/releases/download/v1.0.1/Tetris-Flow-Unified-Windows-1.0.1.zip
 
 Android package: com.tetrisflow.tetrisunified (Android 8+ ARM64). It installs separately from previous Tetris versions and the PoC. Windows: extract the entire ZIP, then run Tetris-Flow-Unified/Tetris-Flow-Unified.exe; keep _internal beside it. The APK is debug/test signed with this project's persistent test key; Windows is unsigned. These are playable test releases, not Play Store submissions.
 
@@ -14,9 +14,9 @@ Browser: tap the loading screen once if prompted. The initial Python/runtime dow
 
 ## Features / controls
 
-10x20 board, seven-bag pieces, clockwise/counterclockwise rotation with wall kicks, soft/hard drop, ghost, next 3, lock delay, level 1-25 starting selection, progressively faster gravity (800 to 55 ms/row), scoring/levels/lines, top-five local leaderboard with name entry, saved-game Continue/Pause/Resume, keyboard rebinding, two themes, music/SFX/mute/volume, optional vibration, row flash, hard-drop/Tetris particles and transitions. Hold remains absent as requested for the existing game.
+10x20 board, seven-bag pieces, clockwise/counterclockwise rotation with wall kicks, instant Drop, ghost, next 3, lock delay, level 1-25 starting selection, progressively faster gravity (800 to 55 ms/row), scoring/levels/lines, top-five local leaderboard with name entry, saved-game Continue/Pause/Resume, keyboard rebinding, two themes, music/SFX/mute/volume, optional vibration, row flash, hard-drop/Tetris particles and transitions. Hold remains absent as requested for the existing game.
 
-Keyboard: Left/Right move, Down soft drop, Up or X clockwise, Z counterclockwise, Space hard drop, P or Esc pause/back, R restart, M mute, minus/equal volume. Enter starts from main menu. Settings > Keyboard controls changes bindings and restores defaults. On game-over name entry use text input, Backspace and Enter/Save. Touch: Left, Soft drop, Right, Rotate, Hard drop, plus Pause and all menu/settings buttons.
+Keyboard: Left/Right move, Up or X clockwise, Z counterclockwise, Space Drop, P or Esc pause/back, R restart, M mute, minus/equal volume. Enter starts from main menu. Settings > Keyboard controls changes bindings and restores defaults. On game-over name entry use text input, Backspace and Enter/Save. Touch: Left, Right, Rotate, Drop, plus Pause and all menu/settings buttons.
 
 Higher levels keep scoring progression above 25; falling speed is capped at level 25. Settings apply starting level to the next game; a current paused game is retained.
 
@@ -71,3 +71,12 @@ Browser test scripts use Playwright/Chrome (development tooling only). The origi
 Phone-specific fixes found during migration: explicitly dismiss p4a's configured native splash after the first frame; use fast SDL canvas scaling because the ARM generic smoothscale path took about 770 ms/frame; avoid extra display flips during menu dispatch. Pygbag's obsolete browserfs preload was removed because it returned 404 and blocked offline activation.
 
 All old projects are preserved. The old desktop/browser/APK implementations are not imported at runtime. User data stays locally on each device/profile. No backend, cloud database, ads or analytics is part of the game.
+
+
+## 1.0.1 UI and gravity fixes
+
+The uninitialized pygame timer previously returned zero on native platforms. The loop now initializes pygame, reads a monotonic clock and advances bounded simulation steps independently of input. Idle falling is tested in the real browser, packaged desktop executable and physical Android app.
+
+Settings has clearly selected Light/Dark buttons and numeric minus/value/plus controls for starting level and sound volume. Host background, browser theme-color, transitions, board flash and all UI chrome follow the selected palette. Colorful tetrominoes retain their identity in both themes. Soft Drop is removed from touch, keyboard bindings and game scoring; old custom bindings migrate while discarding only the retired action. Drop lands immediately for two points per row, as before.
+
+The versioned web link bypasses stale game files from the previous PWA cache while preserving origin-local scores and saved progress.
